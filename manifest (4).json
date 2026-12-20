@@ -1,0 +1,24 @@
+{
+  "background_color": "#ffffff",
+  "dir": "auto",
+  "display": "standalone",
+  "name": "karim-9065.github",
+  "orientation": "any",
+  "scope": "/https://karim-9065.github.io/chess-the-best-update/",
+  "short_name": "karim-9065.github",
+  "start_url": "/https://karim-9065.github.io/chess-the-best-update/",
+  "theme_color": "#ffffff",
+  "id": "karim-9065.github",
+  "description": "play it please",
+  "lang": "en",
+  "display_override": [
+    "window-controls-overlay",
+    "browser",
+    "fullscreen",
+    "minimal-ui",
+    "standalone"
+  ],
+  "categories": [
+    "games"
+  ]
+}
