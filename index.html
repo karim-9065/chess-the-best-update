@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Chess+ · Upgrade Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gW" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6cfbd"/></linearGradient>
+<linearGradient id="gB" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#6b6660"/><stop offset="1" stop-color="#171513"/></linearGradient>
+<linearGradient id="gN" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#b4fbe4"/><stop offset="1" stop-color="#2ea88a"/></linearGradient>
+<linearGradient id="gFire" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4500"/><stop offset="1" stop-color="#ffcc00"/></linearGradient>
+<linearGradient id="gVolc" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ff6b35"/><stop offset="1" stop-color="#2d1b00"/></linearGradient>
+<linearGradient id="gCrack" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#1e3a5f"/></linearGradient>
+</defs></svg>
+
+<header class="topbar">
+  <div class="brand" data-go="home">Chess<span>+</span></div>
+  <div class="crow">
+    <button class="navbtn" data-go="home">Home</button>
+    <button class="navbtn" data-go="play">Play</button>
+    <button class="navbtn" data-go="learn">Learn</button>
+    <button class="navbtn" data-go="sandbox">Free Play</button>
+    <button class="navbtn" data-go="settings">Settings</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section class="screen on" id="scr-home"><div class="wrap">
+  <div class="hero-card ccard">
+    <div style="flex:1 1 300px">
+      <h1 class="hero-title">Chess<span style="color:var(--green)">+</span></h1>
+      <p class="muted" style="margin:8px 0 20px;font-size:15px">Boss AIs · Piece skins · Co-op vs AI · Free Play sandbox · Learning mode</p>
+      <div class="crow" style="gap:10px;flex-wrap:wrap">
+        <button class="cbtn cbtn-green" data-go="play" style="font-size:17px;padding:12px 32px">▶ Play</button>
+        <button class="cbtn cbtn-purple" data-go="learn">📚 Learn</button>
+        <button class="cbtn" data-go="sandbox">🧩 Free Play</button>
+      </div>
+    </div>
+    <div id="homeProfile" class="home-profile-card"></div>
+  </div>
+  <div class="section-title">Your numbers</div>
+  <div class="cgrid" id="homeStats"></div>
+  <div class="section-title" style="margin-top:28px">Piece Skins</div>
+  <div class="cgrid" id="skinPick"></div>
+</div></section>
+
+<!-- PLAY -->
+<section class="screen" id="scr-play"><div class="wrap">
+  <div class="section-title">Bot Ladder <span class="tag">Elo starts at 200</span></div>
+  <div class="cgrid" id="ladderBots"></div>
+
+  <div class="section-title" style="margin-top:24px">Boss Bots <span class="tag">Special powers</span></div>
+  <div class="cgrid" id="botPick"></div>
+
+  <div class="section-title" style="margin-top:24px">Game Mode</div>
+  <div class="cgrid" id="modePick"></div>
+
+  <div class="section-title" style="margin-top:24px">Rules</div>
+  <div class="ccard crow" style="justify-content:space-between;align-items:center">
+    <div><b>No powers</b><div class="muted small" id="npDesc"></div></div>
+    <button class="cbtn" id="npToggle"></button>
+  </div>
+
+  <div class="crow" style="margin-top:16px;gap:10px;flex-wrap:wrap">
+    <button class="cbtn cbtn-green" id="startBot" style="font-size:16px"></button>
+    <button class="cbtn cbtn-ghost" id="startLocal">Same screen · 2 players</button>
+    <button class="cbtn cbtn-purple" id="startCoop">Co-op 2v1 vs AI</button>
+  </div>
+
+  <div class="section-title" style="margin-top:28px">Play Online with a Friend</div>
+  <div class="ccard">
+    <div class="crow" style="gap:10px;flex-wrap:wrap">
+      <button class="cbtn cbtn-green" id="createRoom">Create room</button>
+      <span class="code" id="roomCode"></span>
+      <button class="cbtn cbtn-sm" id="copyLink" style="display:none">📋 Copy link</button>
+    </div>
+    <div class="crow" style="margin-top:14px;gap:10px;flex-wrap:wrap">
+      <input id="joinCode" maxlength="5" placeholder="Room code" style="text-transform:uppercase;width:140px">
+      <button class="cbtn" id="joinRoom">Join room</button>
+    </div>
+    <div class="hint" id="lobbyMsg">Create a room, copy the link and send it to your friend.</div>
+  </div>
+</div></section>
+
+<!-- LEARN -->
+<section class="screen" id="scr-learn"><div class="wrap">
+  <div class="section-title">Learning Mode <span class="tag">Coach helps you counter powers</span></div>
+  <p class="muted small" style="margin-bottom:16px">Pick a bot to practice against. The coach tells you how to counter every power it uses.</p>
+  <div class="cgrid" id="learnBotPick"></div>
+  <div class="crow" style="margin-top:16px">
+    <button class="cbtn cbtn-green" id="startLearn">Start Learning Match</button>
+  </div>
+</div></section>
+
+<!-- FREE PLAY / SANDBOX -->
+<section class="screen" id="scr-sandbox"><div class="wrap">
+  <div class="section-title">Free Play <span class="tag">Build any position</span></div>
+  <p class="muted small" style="margin-bottom:12px">Put any piece anywhere. Test positions, practice counters, or just mess around.</p>
+  <div class="gamewrap" id="sandboxWrap">
+    <div class="boardcol">
+      <div id="sandboardWrap" style="position:relative">
+        <div id="sandboard" class="board" aria-label="Sandbox board"></div>
+      </div>
+    </div>
+    <aside style="display:grid;gap:12px">
+      <div class="ccard">
+        <div class="muted small" style="margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em">Place pieces</div>
+        <div id="sandPalette" class="sand-palette"></div>
+        <div class="crow" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+          <button class="cbtn cbtn-sm cbtn-danger" id="sandClear">Clear board</button>
+          <button class="cbtn cbtn-sm" id="sandFlip">Flip colors</button>
+          <button class="cbtn cbtn-sm cbtn-green" id="sandPlay">▶ Play this position</button>
+          <button class="cbtn cbtn-sm cbtn-ghost" id="sandReset">Reset to start</button>
+        </div>
+        <div class="hint" id="sandHint" style="margin-top:8px">Click a piece, then click the board to place it. Right-click a board piece to remove it.</div>
+      </div>
+      <div class="ccard">
+        <div class="muted small" style="margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em">Play sandbox vs</div>
+        <div class="crow" style="gap:8px;flex-wrap:wrap" id="sandBotRow"></div>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- GAME -->
+<section class="screen" id="scr-game"><div class="gamewrap" id="gameWrap">
+  <div class="boardcol">
+    <div class="bubble" id="bubble"></div>
+    <div class="coach-tip" id="coachTip"></div>
+    <div class="pbar" id="topBar"></div>
+    <div id="board" class="board" aria-label="Chess board"></div>
+    <svg id="arrows" class="arrows" viewBox="0 0 8 8" aria-hidden="true"></svg>
+    <div class="pbar" id="bottomBar"></div>
+  </div>
+  <aside style="display:grid;gap:12px">
+    <div class="ccard">
+      <div class="muted small" id="matchInfo"></div>
+      <div class="status" id="status"></div>
+      <div class="btn-grid" style="margin-top:8px">
+        <button class="cbtn cbtn-danger cbtn-sm" id="blastBtn">Blast 3×3</button>
+        <button class="cbtn cbtn-sm" id="spawnBtn">Summon rook</button>
+        <button class="cbtn cbtn-sm" id="powerBtn">Power</button>
+        <button class="cbtn cbtn-sm" id="helpBtn">Help me</button>
+        <button class="cbtn cbtn-sm cbtn-purple" id="recordBtn">⏺ Record</button>
+        <button class="cbtn cbtn-sm" id="resignBtn">Resign</button>
+        <button class="cbtn cbtn-green cbtn-sm" id="rematchBtn">Rematch</button>
+        <button class="cbtn cbtn-ghost cbtn-sm" id="shareReplayBtn" style="display:none">📤 Share replay</button>
+        <button class="cbtn cbtn-ghost cbtn-sm" data-go="play">Leave</button>
+      </div>
+    </div>
+    <div class="ccard d-none" id="helpPanel">
+      <div class="muted small" style="margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em">Help</div>
+      <div class="helpbox" id="helpBox"></div>
+    </div>
+    <div class="ccard">
+      <div class="muted small" style="margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em">Moves</div>
+      <div class="logbox" id="log"></div>
+    </div>
+  </aside>
+</div></section>
+
+<!-- SETTINGS -->
+<section class="screen" id="scr-settings"><div class="wrap">
+  <div class="section-title">Profile</div>
+  <div class="ccard">
+    <div class="crow" style="gap:14px;flex-wrap:wrap">
+      <div class="avatar" id="setAvatar" style="width:64px;height:64px;font-size:26px"></div>
+      <input id="profName" maxlength="16" placeholder="Your name" style="width:200px">
+      <button class="cbtn cbtn-green" id="saveProfile">Save</button>
+    </div>
+    <div class="crow" style="margin-top:14px" id="swatches"></div>
+    <div class="hint" id="profMsg"></div>
+  </div>
+
+  <div class="section-title">Piece Skin</div>
+  <div class="cgrid" id="settingSkinPick"></div>
+
+  <div class="section-title">Your history</div>
+  <div class="cgrid" id="setStats"></div>
+  <div class="ccard" style="margin-top:14px">
+    <div style="overflow-x:auto">
+      <table><thead><tr><th>Opponent</th><th>Mode</th><th>Result</th><th>Pieces broken</th><th>Rating</th></tr></thead><tbody id="histBody"></tbody></table>
+    </div>
+    <div class="crow" style="margin-top:12px"><button class="cbtn cbtn-sm cbtn-danger" id="clearHist">Clear history</button><span class="hint" id="clearMsg"></span></div>
+  </div>
+
+  <div class="section-title">Replays</div>
+  <div class="ccard" id="replayList"><div class="muted small">No replays yet. Press ⏺ Record during a game to save it.</div></div>
+
+  <div class="section-title">Bot records</div>
+  <div class="ccard" style="overflow-x:auto"><table><thead><tr><th>Bot</th><th>Wins</th><th>Losses</th><th>Draws</th></tr></thead><tbody id="botBody"></tbody></table></div>
+
+  <div class="section-title">Backup</div>
+  <div class="ccard">
+    <p class="muted small" style="margin-top:0">Copy the text below to save your progress. Paste it back to restore on another device.</p>
+    <textarea id="backup" readonly></textarea>
+    <div class="crow" style="margin-top:10px"><button class="cbtn cbtn-sm" id="restoreBtn">Restore from text above</button><span class="hint" id="restoreMsg"></span></div>
+  </div>
+</div></section>
+
+<!-- MODALS -->
+<div id="rebirthModal" class="overlay d-none">
+  <div class="modalcard">
+    <h2 style="margin:0 0 6px;font-size:20px;color:var(--ink)">Your pawn fell</h2>
+    <p class="muted small" style="margin:0 0 14px">Pick one piece to rise in its place. <b>Once per match.</b></p>
+    <div id="rbOpts" class="rbgrid"></div>
+  </div>
+</div>
+<div id="upgradeModal" class="overlay d-none">
+  <div class="modalcard">
+    <h2 style="margin:0 0 6px;font-size:20px;color:var(--ink)">Choose your upgrade</h2>
+    <p id="upIntro" class="muted small" style="margin:0 0 14px"></p>
+    <div id="upOptions"></div>
+  </div>
+</div>
+<div id="replayModal" class="overlay d-none">
+  <div class="modalcard" style="max-width:520px">
+    <h2 style="margin:0 0 10px;font-size:20px;color:var(--ink)">Share Replay</h2>
+    <p class="muted small">Copy this code and send it to a friend. They paste it in Settings → Replays → Load.</p>
+    <textarea id="replayShareText" style="margin:10px 0;min-height:80px"></textarea>
+    <div class="crow" style="gap:8px">
+      <button class="cbtn cbtn-green" id="copyReplayBtn">Copy</button>
+      <button class="cbtn cbtn-ghost" id="closeReplayModal">Close</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
